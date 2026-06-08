@@ -1,0 +1,267 @@
+{
+  "info": {
+    "name": "Portail RH — Larache",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000/api"
+    },
+    {
+      "key": "token",
+      "value": "<JWT_SUPABASE>"
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Profil courant (moi)",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/moi",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Fonctionnaires",
+      "item": [
+        {
+          "name": "Liste",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/fonctionnaires",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Créer",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/fonctionnaires",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"matricule\":\"1961001\",\"nom\":\"Alaoui\",\"prenom\":\"Youssef\",\"cin\":\"AB123456\",\"date_naissance\":\"1980-05-15\",\"date_recrutement\":\"2005-01-01\",\"service_id\":\"<uuid>\",\"poste_id\":\"<uuid>\",\"echelon\":5,\"type_emploi\":\"MI\",\"situation_administrative\":\"en activité\"}"
+            }
+          }
+        },
+        {
+          "name": "Détail",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/fonctionnaires/<id>",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Archiver",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/fonctionnaires/<id>/archiver",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Avancements",
+      "item": [
+        {
+          "name": "Éligibles",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/avancements/eligibles",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Proposer",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/fonctionnaires/<id>/avancements",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"fonctionnaire_id\":\"<uuid>\",\"echelon_avant\":4,\"echelon_apres\":5,\"date_effet\":\"2025-09-01\"}"
+            }
+          }
+        },
+        {
+          "name": "Valider",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/avancements/<id>/valider",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Rejeter",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/avancements/<id>/rejeter",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notations",
+      "item": [
+        {
+          "name": "Créer",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/fonctionnaires/<id>/notations",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"fonctionnaire_id\":\"<uuid>\",\"annee\":2024,\"note\":16.5,\"appreciation\":\"Très bien\"}"
+            }
+          }
+        },
+        {
+          "name": "Valider",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/notations/<id>/valider",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Exports",
+      "item": [
+        {
+          "name": "Excel",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/export/excel",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "PDF Liste",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/export/pdf/liste",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "PDF Fiche",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/export/pdf/<id>",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Stats",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/dashboard",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
